@@ -1,0 +1,14 @@
+01-popup-idle-light.png
+Start a focus session: name what you're working on and pick 25, 50, 90 minutes or a custom length.
+
+02-active-session-dark.png
+While you focus, a calm clock shows time left — pause, extend, or edit the focus topic without resetting the clock.
+
+03-shield-on-ice-light.png
+Every other tab becomes an on-ice shield page. Hold the button for 2 seconds to borrow it for 5 minutes.
+
+04-settings-light.png
+Allowlist sites that never freeze, and see your local focus history — kept only in this browser.
+
+05-onboarding-light.png
+The first-run quick tour: name one thing, freeze everything else, and hold 2 seconds to borrow a tab.

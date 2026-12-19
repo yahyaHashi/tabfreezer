@@ -1,0 +1,299 @@
+html {
+  background: var(--backdrop-base);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 560px at 4% -12%, var(--backdrop-glow-a) 0%, var(--backdrop-glow-a-fade) 62%),
+    radial-gradient(820px 540px at 104% 6%, var(--backdrop-glow-b) 0%, var(--backdrop-glow-b-fade) 58%),
+    radial-gradient(800px 600px at 50% 118%, var(--backdrop-glow-c) 0%, var(--backdrop-glow-c-fade) 60%),
+    var(--backdrop-base);
+  background-repeat: no-repeat;
+}
+
+.onboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 34px 28px 64px;
+}
+
+.onboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+
+.onboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.onboard-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 48px) clamp(24px, 5vw, 52px) clamp(30px, 5vw, 50px);
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(520px 320px at 100% 0%, var(--hero-highlight) 0%, transparent 70%),
+    linear-gradient(140deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--hero-highlight);
+}
+
+.onboard-hero .eyebrow {
+  color: var(--hero-eyebrow);
+}
+
+.onboard-title {
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(42px, 6.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+.onboard-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--frost-ink);
+}
+
+.onboard-lead {
+  max-width: 620px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* Steps read as a single editorial ledger: numeral, title, then the detail —
+   no equal-height card grid with dead space at the bottom. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 84px 292px 1fr;
+  align-items: start;
+  column-gap: 22px;
+  padding: 26px 28px 27px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.16s var(--ease);
+}
+
+.step:last-child {
+  border-bottom: 0;
+}
+
+.step:hover {
+  background: var(--frost-wash);
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--frost-strong);
+}
+
+.step-num::before {
+  content: '0';
+  opacity: 0.55;
+}
+
+.step-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+  color: var(--heading);
+}
+
+.step p {
+  max-width: 62ch;
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Fine print sits on the same ledger grid as the steps above: headings align
+   with step titles, descriptions with step paragraphs. */
+.onboard-notes {
+  display: flex;
+  flex-direction: column;
+  margin-top: -2px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-tint);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+  margin-left: 134px;
+  padding: 15px 28px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.note:last-child {
+  border-bottom: 0;
+}
+
+.note h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+  color: var(--heading);
+}
+
+.note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 7px;
+  margin: 0 0 9px;
+  padding: 0;
+  list-style: none;
+}
+
+.note-chips code {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.onboard-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn-lg {
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+
+.done {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--mint-soft);
+  color: var(--mint-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .step {
+    grid-template-columns: 46px 1fr;
+    column-gap: 12px;
+    padding: 22px 18px 23px;
+  }
+
+  .step-num {
+    grid-row: 1 / span 2;
+    font-size: 32px;
+  }
+
+  .step-title {
+    margin-top: 0;
+    font-size: 21px;
+  }
+
+  .step p {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
+  .note {
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+    margin-left: 0;
+    padding: 15px 18px 16px;
+  }
+
+  .note h3 {
+    font-size: 16.5px;
+  }
+
+  .onboard {
+    gap: 22px;
+    padding: 24px 18px 44px;
+  }
+
+  .onboard-hero {
+    padding: 28px 22px 30px;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step:hover {
+    transform: none;
+  }
+}

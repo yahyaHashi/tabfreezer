@@ -1,0 +1,13 @@
+{
+  "name": "tabfreezer-firefox-smoke",
+  "private": true,
+  "description": "Automated Firefox smoke test for the TabFreezer MV3 build (Selenium + geckodriver).",
+  "scripts": {
+    "smoke": "node smoke.js"
+  },
+  "dependencies": {
+    "geckodriver": "^8.0.0",
+    "selenium-webdriver": "^4.55.0",
+    "web-ext": "^10.10.0"
+  }
+}

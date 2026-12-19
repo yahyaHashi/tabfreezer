@@ -141,7 +141,7 @@ tests/
   e2e/                     Playwright tests against the built Chrome extension
   firefox-smoke/           Selenium + geckodriver smoke test against the built Firefox MV3 package
 store/firefox/             AMO submission kit: listing copy, reviewer notes, 1280x800 screenshots
-PRIVACY.md                 Privacy policy to host and link from the AMO listing
+privacy.md                 Privacy policy to host and link from the AMO listing
 ```
 
 ---
@@ -225,7 +225,7 @@ TabFreezer is set up for a listed Firefox Add-ons release.
    - `.output/tabfreezer-<version>-sources.zip` — the source archive AMO asks for because the build is minified.
    Run `npm run lint:firefox` to confirm 0 errors and 0 warnings before uploading.
    (TabFreezer never uses `dangerouslySetInnerHTML`; the Vite plugin in `wxt.config.ts` keeps the bundled React DOM free of flagged `innerHTML` assignments.)
-2. **Publish the privacy policy:** put `PRIVACY.md` at a public URL (for example a GitHub Pages page or a public repo) after replacing the contact email placeholder. AMO asks for this URL on the listing.
+2. **Publish the privacy policy:** put `privacy.md` at a public URL (for example a GitHub Pages page or a public repo) after replacing the contact email placeholder. AMO asks for this URL on the listing.
 3. **Submit:** at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/), choose **Submit a New Add-on** → **On this site** (listed publicly). Upload the `-firefox.zip`, then upload the `-sources.zip` when asked for source code. The build instructions are `npm ci && npm run build:firefox`.
 4. **Fill the listing:** name, summary, description, categories, tags, privacy policy URL and reviewer notes are ready to paste in [`store/firefox/listing.md`](store/firefox/listing.md), and the **Version notes** text is in [`store/firefox/version-notes.md`](store/firefox/version-notes.md). Screenshots (1280×800) are in `store/firefox/screenshots/`. Pick a license in the dashboard; if you choose an open-source license, add a matching `LICENSE` file to the repo.
 5. **Data collection consent:** select "This add-on does not collect or transfer any data" — the manifest already declares `data_collection_permissions.required = ["none"]`.
