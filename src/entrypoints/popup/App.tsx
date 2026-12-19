@@ -332,6 +332,11 @@ function ActiveView({
     wasCustomExtendOpen.current = customExtendOpen;
   }, [customExtendOpen]);
 
+  // A borrow hides the extend controls, so close any open custom form.
+  useEffect(() => {
+    if (borrowed) setCustomExtendOpen(false);
+  }, [borrowed]);
+
   const startEditGoal = () => {
     setError(null);
     setGoalDraft(session.goal);
@@ -361,6 +366,7 @@ function ActiveView({
   };
 
   const openCustomExtend = () => {
+    if (borrowed) return;
     setError(null);
     setCustomExtendOpen(true);
   };
@@ -372,7 +378,7 @@ function ActiveView({
 
   const saveCustomExtend = async (event: FormEvent) => {
     event.preventDefault();
-    if (busy !== null || !extendValid) return;
+    if (busy !== null || !extendValid || borrowed) return;
     setBusy('extend-custom');
     setError(null);
     try {
@@ -513,75 +519,79 @@ function ActiveView({
         <p className="hint">The clock is stopped. Every frozen tab stays on ice.</p>
       )}
 
-      <div className="extend-row">
-        <span className="extend-label">Extend</span>
-        {EXTEND_MINUTES.map((minutes) => (
-          <button
-            key={minutes}
-            type="button"
-            className="btn btn-secondary btn-sm"
-            disabled={busy !== null}
-            onClick={() => void run(`extend-${minutes}`, () => api.extend(minutes))}
-          >
-            +{minutes}m
-          </button>
-        ))}
-        <button
-          ref={customExtendButtonRef}
-          type="button"
-          className="btn btn-secondary btn-sm"
-          disabled={busy !== null}
-          aria-expanded={customExtendOpen}
-          aria-controls="custom-extend-form"
-          onClick={customExtendOpen ? cancelCustomExtend : openCustomExtend}
-        >
-          Custom
-        </button>
-      </div>
+      {!borrowed && (
+        <>
+          <div className="extend-row">
+            <span className="extend-label">Extend</span>
+            {EXTEND_MINUTES.map((minutes) => (
+              <button
+                key={minutes}
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={busy !== null}
+                onClick={() => void run(`extend-${minutes}`, () => api.extend(minutes))}
+              >
+                +{minutes}m
+              </button>
+            ))}
+            <button
+              ref={customExtendButtonRef}
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={busy !== null}
+              aria-expanded={customExtendOpen}
+              aria-controls="custom-extend-form"
+              onClick={customExtendOpen ? cancelCustomExtend : openCustomExtend}
+            >
+              Custom
+            </button>
+          </div>
 
-      {customExtendOpen && (
-        <form id="custom-extend-form" className="extend-form" onSubmit={saveCustomExtend}>
-          <label className="sr-only" htmlFor="extend-minutes">
-            Minutes to add
-          </label>
-          <input
-            id="extend-minutes"
-            ref={extendInputRef}
-            className="input extend-input num"
-            type="number"
-            inputMode="numeric"
-            min={EXTEND_MIN_MINUTES}
-            max={EXTEND_MAX_MINUTES}
-            step={1}
-            value={extendDraft}
-            onChange={(event) => setExtendDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                event.preventDefault();
-                cancelCustomExtend();
-              }
-            }}
-          />
-          <span className="custom-suffix">minutes</span>
-          <button
-            type="submit"
-            className="btn btn-secondary btn-sm"
-            disabled={busy !== null || !extendValid}
-          >
-            {busy === 'extend-custom' ? 'Adding…' : 'Add time'}
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            disabled={busy !== null}
-            onClick={cancelCustomExtend}
-          >
-            Cancel
-          </button>
-          {!extendValid && (
-            <span className="error">1–{EXTEND_MAX_MINUTES} minutes</span>
+          {customExtendOpen && (
+            <form id="custom-extend-form" className="extend-form" onSubmit={saveCustomExtend}>
+              <label className="sr-only" htmlFor="extend-minutes">
+                Minutes to add
+              </label>
+              <input
+                id="extend-minutes"
+                ref={extendInputRef}
+                className="input extend-input num"
+                type="number"
+                inputMode="numeric"
+                min={EXTEND_MIN_MINUTES}
+                max={EXTEND_MAX_MINUTES}
+                step={1}
+                value={extendDraft}
+                onChange={(event) => setExtendDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') {
+                    event.preventDefault();
+                    cancelCustomExtend();
+                  }
+                }}
+              />
+              <span className="custom-suffix">minutes</span>
+              <button
+                type="submit"
+                className="btn btn-secondary btn-sm"
+                disabled={busy !== null || !extendValid}
+              >
+                {busy === 'extend-custom' ? 'Adding…' : 'Add time'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={busy !== null}
+                onClick={cancelCustomExtend}
+              >
+                Cancel
+              </button>
+              {!extendValid && (
+                <span className="error">1–{EXTEND_MAX_MINUTES} minutes</span>
+              )}
+            </form>
           )}
-        </form>
+        </>
       )}
 
       <div className="actions">

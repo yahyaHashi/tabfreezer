@@ -45,7 +45,7 @@ TabFreezer helps you stop tab-hopping and get one thing done. Start a timed focu
 - **Named focus sessions** — describe what you're working on, then pick 25, 50 or 90 minutes, or a custom length from 1 minute to 10 hours. Forgot to name it? Rename the focus topic mid-session without disturbing the clock.
 - **Freeze everything else** — every other tab in every window becomes an "on ice" shield. Pinned tabs, allowlisted sites (Gmail, Google Calendar, Google Drive by default) and the focus tab itself stay open. New tabs freeze as soon as they load a page.
 - **Borrow one tab at a time** — hold the shield button for 2 seconds to borrow that tab for 5 minutes. Borrowing pauses the focus clock and shows a live countdown in the popup, on every frozen tab and on the toolbar badge. Borrowing a second tab re-freezes the first. Press **Freeze now** in the popup to end a borrow early.
-- **Control the clock** — pause and resume, extend by +5, +15 or +25 minutes, type any custom amount from 1 to 120 minutes, or end early after a confirmation.
+- **Control the clock** — pause and resume, extend by +5, +15 or +25 minutes, type any custom amount from 1 to 120 minutes, or end early after a confirmation. Extend controls are hidden while a tab is borrowed.
 - **Audible cues** — a soft bell when a focus session ends and a distinct beep pattern when borrowed time runs out. Both are generated locally and bundled with the extension; sounds can be switched off in settings.
 - **Light and dark** — follows your system theme or can be forced to Light or Dark in settings.
 - **Crash- and restart-safe** — if Firefox restarts mid-session, the session resumes from its last heartbeat when Firefox comes back. Time spent closed is not counted, and frozen tabs are frozen again.

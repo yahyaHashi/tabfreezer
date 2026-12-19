@@ -184,6 +184,9 @@ test('hold-to-thaw borrows one tab, pauses the focus clock, and resumes on expir
   await expect(control.locator('.borrow-note')).toContainText('resumes when the borrow ends');
   await expect(control.getByRole('button', { name: 'Freeze now' })).toBeVisible();
   await expect(control.getByRole('button', { name: 'Resume', exact: true })).toHaveCount(0);
+  // Extending is hidden while a tab is borrowed.
+  await expect(control.locator('.extend-row')).toHaveCount(0);
+  await expect(control.getByRole('button', { name: 'Custom', exact: true })).toHaveCount(0);
   const frozenFocusTimer = await control.locator('.timer').textContent();
   const firstBorrowClock = await control.locator('.borrow-time').textContent();
   await expect
@@ -380,6 +383,7 @@ test('Freeze now re-freezes the borrowed tab and resumes the focus clock', async
   await control.getByRole('button', { name: 'Freeze now' }).click();
   await expect(control.locator('.status-chip')).toHaveText('Focusing');
   await expect(control.locator('.borrow-panel')).toHaveCount(0);
+  await expect(control.locator('.extend-row')).toBeVisible();
   await waitForShield(other, FIXTURE_HOSTS.b);
   await expect
     .poll(async () => (await getState(control)).session?.borrow, { timeout: 10_000 })

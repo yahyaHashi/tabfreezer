@@ -700,6 +700,8 @@ const summary = { firefox: '', uuid: UUID, results };
 
       await switchToPopup();
       await waitVisible('.borrow-panel');
+      const extendHidden = await driver.findElements(By.css('.extend-row'));
+      assert(extendHidden.length === 0, 'extend controls should be hidden while borrowed');
       assert((await textOf('.status-chip')) === 'Borrowed', 'chip should say Borrowed');
       const count = await textOf('.borrow-time');
       assert(/^\d:\d\d$/.test(count), `popup borrow countdown: ${count}`);
