@@ -172,6 +172,10 @@ describe('extend', () => {
     expect(extendSession(session, 0, NOW)).toBe(session);
     expect(extendSession(session, -5 * MIN, NOW)).toBe(session);
     expect(extendSession(session, 500 * MIN, NOW)).toBe(session);
+    expect(isValidExtension(MIN)).toBe(true);
+    expect(isValidExtension(120 * MIN)).toBe(true);
+    expect(isValidExtension(121 * MIN)).toBe(false);
+    expect(isValidExtension(0.5 * MIN)).toBe(false);
   });
 });
 

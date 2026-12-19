@@ -45,7 +45,7 @@ TabFreezer helps you stop tab-hopping and get one thing done. Start a timed focu
 - **Named focus sessions** — describe what you're working on, then pick 25, 50 or 90 minutes, or a custom length from 1 minute to 10 hours. Forgot to name it? Rename the focus topic mid-session without disturbing the clock.
 - **Freeze everything else** — every other tab in every window becomes an "on ice" shield. Pinned tabs, allowlisted sites (Gmail, Google Calendar, Google Drive by default) and the focus tab itself stay open. New tabs freeze as soon as they load a page.
 - **Borrow one tab at a time** — hold the shield button for 2 seconds to borrow that tab for 5 minutes. Borrowing pauses the focus clock and shows a live countdown in the popup, on every frozen tab and on the toolbar badge. Borrowing a second tab re-freezes the first. Press **Freeze now** in the popup to end a borrow early.
-- **Control the clock** — pause and resume, extend by +5, +15 or +25 minutes, or end early after a confirmation.
+- **Control the clock** — pause and resume, extend by +5, +15 or +25 minutes, type any custom amount from 1 to 120 minutes, or end early after a confirmation.
 - **Audible cues** — a soft bell when a focus session ends and a distinct beep pattern when borrowed time runs out. Both are generated locally and bundled with the extension; sounds can be switched off in settings.
 - **Light and dark** — follows your system theme or can be forced to Light or Dark in settings.
 - **Crash- and restart-safe** — if Firefox restarts mid-session, the session resumes from its last heartbeat when Firefox comes back. Time spent closed is not counted, and frozen tabs are frozen again.
@@ -124,7 +124,7 @@ Quick test:
 3. On the shield tab, press and hold "Hold to thaw" for 2 seconds: the tab reloads for a 5-minute
    borrow, the focus clock pauses, and the popup shows a borrow countdown and "Freeze now".
    Leaving the tab or waiting for the borrow to expire freezes it again.
-4. Press "Pause", "+5m", "Resume", "Edit" (rename the topic) and "End session" in the popup.
+4. Press "Pause", "+5m", "Custom" (type 7 and press "Add time"), "Resume", "Edit" (rename the topic) and "End session" in the popup.
 5. The options page (Allowlist & history) manages the allowlist, notifications, sounds,
    appearance and local history.
 
@@ -144,7 +144,7 @@ Upload them in this order and paste each caption into AMO's **Caption** field (a
 1. `01-popup-idle-light.png`
    **Caption:** Start a focus session: name what you're working on and pick 25, 50, 90 minutes or a custom length.
 2. `02-active-session-dark.png`
-   **Caption:** While you focus, a calm clock shows time left — pause, extend, or edit the focus topic without resetting the clock.
+   **Caption:** While you focus, a calm clock shows time left — pause, extend by any amount from 1 to 120 minutes, or edit the focus topic.
 3. `03-shield-on-ice-light.png`
    **Caption:** Every other tab becomes an on-ice shield page. Hold the button for 2 seconds to borrow it for 5 minutes.
 4. `04-settings-light.png`

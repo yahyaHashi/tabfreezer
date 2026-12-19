@@ -10,6 +10,8 @@ import {
   BADGE_COLORS,
   BORROW_MS,
   BORROW_WARN_MS,
+  EXTEND_MAX_MINUTES,
+  EXTEND_MIN_MINUTES,
   HEARTBEAT_MINUTES,
   HISTORY_RETENTION_DAYS,
   NOTIFICATION_IDS,
@@ -1061,7 +1063,9 @@ export class Controller {
   private async extend(deltaMs: number): Promise<AppState> {
     const { session } = await this.loadContext();
     if (!session) throw new Error('No active session.');
-    if (!isValidExtension(deltaMs)) throw new Error('You can extend by 1 to 120 minutes.');
+    if (!isValidExtension(deltaMs)) {
+      throw new Error(`You can extend by ${EXTEND_MIN_MINUTES} to ${EXTEND_MAX_MINUTES} minutes.`);
+    }
     const next = extendSession(session, deltaMs, Date.now());
     await writeSession(next);
     await this.syncAlarms(next);

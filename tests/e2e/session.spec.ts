@@ -644,6 +644,71 @@ test('popup starts a session, pauses, extends, resumes and confirms ending early
   expect(after.lastSession?.reason).toBe('ended-early');
 });
 
+test('popup custom extend adds a chosen number of minutes and validates the range', async ({
+  context,
+  extensionId,
+  server,
+}) => {
+  const other = await openFixturePage(context, server.url(FIXTURE_HOSTS.b));
+  const popup = await openExtensionPage(context, extensionId, 'popup.html');
+
+  await popup.locator('#goal').fill('Draft the proposal');
+  await popup.getByRole('button', { name: '50m' }).click();
+  await popup.getByRole('button', { name: 'Start focus session' }).click();
+  await waitForShield(other, FIXTURE_HOSTS.b);
+
+  await popup.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(popup.locator('.status-chip')).toHaveText('Paused');
+
+  // Opening Custom focuses and selects the default amount, and flags the toggle open.
+  const customToggle = popup.getByRole('button', { name: 'Custom', exact: true });
+  await customToggle.click();
+  const input = popup.getByLabel('Minutes to add');
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('10');
+  await expect(customToggle).toHaveAttribute('aria-expanded', 'true');
+
+  // Out-of-range and fractional values disable Add time and show the range error.
+  const addTime = popup.getByRole('button', { name: 'Add time' });
+  for (const bad of ['0', '121', '2.5']) {
+    await input.fill(bad);
+    await expect(addTime).toBeDisabled();
+    await expect(popup.locator('.extend-form .error')).toHaveText('1–120 minutes');
+  }
+
+  // Escape closes the form without extending and returns focus to Custom.
+  await input.press('Escape');
+  await expect(popup.locator('#custom-extend-form')).toHaveCount(0);
+  await expect(customToggle).toBeFocused();
+  await expect(customToggle).toHaveAttribute('aria-expanded', 'false');
+  const before = await getState(popup);
+  expect(before.session?.extendedMs).toBe(0);
+
+  // Adding a custom amount works while paused and keeps the clock paused.
+  await customToggle.click();
+  await popup.getByLabel('Minutes to add').fill('7');
+  await popup.getByRole('button', { name: 'Add time' }).click();
+  await expect
+    .poll(async () => (await getState(popup)).session?.extendedMs, { timeout: 5_000 })
+    .toBe(7 * MIN);
+  const after = await getState(popup);
+  expect(after.session?.status).toBe('paused');
+  expect((after.session?.remainingMs ?? 0) - (before.session?.remainingMs ?? 0)).toBe(7 * MIN);
+  await expect(popup.locator('#custom-extend-form')).toHaveCount(0);
+  await expect(customToggle).toBeFocused();
+
+  // The extended session resumes normally.
+  await popup.getByRole('button', { name: 'Resume', exact: true }).click();
+  await expect(popup.locator('.status-chip')).toHaveText('Focusing');
+  const resumed = await getState(popup);
+  expect(resumed.session?.status).toBe('running');
+  expect(resumed.session?.endsAt).toBeTruthy();
+
+  await popup.getByRole('button', { name: 'End session', exact: true }).click();
+  await popup.locator('.confirm').getByRole('button', { name: 'End session' }).click();
+  await expect(popup.locator('.idle-title')).toBeVisible();
+});
+
 test('popup edits the focus topic mid-session without disturbing the clock', async ({
   context,
   extensionId,

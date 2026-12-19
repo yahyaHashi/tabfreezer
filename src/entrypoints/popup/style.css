@@ -483,8 +483,12 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   margin-top: 4px;
+}
+
+.extend-row .btn-sm {
+  padding: 0 9px;
 }
 
 .extend-label {
@@ -494,6 +498,28 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.extend-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-tint);
+}
+
+.extend-input {
+  width: 84px;
+  height: 36px;
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.extend-form .error {
+  flex-basis: 100%;
 }
 
 .actions {

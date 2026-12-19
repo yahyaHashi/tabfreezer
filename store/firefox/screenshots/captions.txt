@@ -2,7 +2,7 @@
 Start a focus session: name what you're working on and pick 25, 50, 90 minutes or a custom length.
 
 02-active-session-dark.png
-While you focus, a calm clock shows time left — pause, extend, or edit the focus topic without resetting the clock.
+While you focus, a calm clock shows time left — pause, extend by any amount from 1 to 120 minutes, or edit the focus topic.
 
 03-shield-on-ice-light.png
 Every other tab becomes an on-ice shield page. Hold the button for 2 seconds to borrow it for 5 minutes.

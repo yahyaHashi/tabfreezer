@@ -759,6 +759,25 @@ const summary = { firefox: '', uuid: UUID, results };
       return `remaining ${Math.round(after.session.remainingMs / 1000)}s`;
     });
 
+    await check('Custom extend adds a chosen number of minutes', async () => {
+      await switchToPopup();
+      await waitVisible('.active');
+      await clickButton('Custom', { exact: true });
+      const input = await waitVisible('#extend-minutes');
+      await input.clear();
+      await input.sendKeys('7');
+      await clickButton('Add time', { exact: true });
+      await poll(async () => (await getState()).session.extendedMs === 12 * MIN, 8000, 250, 'custom extendedMs');
+      const after = await getState();
+      assert(after.session.status === 'paused', 'should remain paused after a custom extension');
+      assert(
+        after.session.remainingMs - pausedRemaining === 12 * MIN,
+        `custom remaining delta ${after.session.remainingMs - pausedRemaining}ms`,
+      );
+      assert((await driver.findElements(By.css('#custom-extend-form'))).length === 0, 'form should close');
+      return `remaining ${Math.round(after.session.remainingMs / 1000)}s`;
+    });
+
     await check('Resume continues from the paused remaining time', async () => {
       await switchToPopup();
       await clickButton('Resume', { exact: true });
@@ -766,7 +785,7 @@ const summary = { firefox: '', uuid: UUID, results };
       await poll(async () => (await textOf('.status-chip')) === 'Focusing', 5000, 200, 'focusing chip');
       const state = await getState();
       assert(state.session.endsAt, 'endsAt should be set after resuming');
-      const expected = pausedRemaining + 5 * MIN;
+      const expected = pausedRemaining + 12 * MIN;
       const remaining = state.session.endsAt - state.now;
       assert(Math.abs(remaining - expected) < 4000, `remaining ${remaining} vs expected ${expected}`);
       return 'running again';

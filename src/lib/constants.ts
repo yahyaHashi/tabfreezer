@@ -37,6 +37,9 @@ export const MAX_SESSION_MS = 10 * 60 * 60_000;
 
 export const PRESET_MINUTES = [25, 50, 90] as const;
 export const EXTEND_MINUTES = [5, 15, 25] as const;
+/** Custom extensions accept whole minutes in this range. */
+export const EXTEND_MIN_MINUTES = 1;
+export const EXTEND_MAX_MINUTES = 120;
 
 export const DEFAULT_ALLOWLIST = [
   'mail.google.com',

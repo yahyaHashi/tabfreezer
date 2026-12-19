@@ -9,7 +9,7 @@ First public release.
 - Freeze everything else: every other tab in every window is swapped for a calm "This tab is on ice." shield page. The focus tab, pinned tabs and allowlisted sites stay open; new tabs freeze as they load.
 - Rename the focus topic mid-session from the popup (Edit) without resetting the clock, frozen tabs or shield pages.
 - Borrow one tab at a time: press and hold the shield button for 2 seconds to borrow that tab for 5 minutes. The focus clock pauses while a tab is borrowed and resumes automatically when the borrow ends. Press "Freeze now" in the popup to end a borrow early.
-- Clock controls: pause/resume, extend by +5, +15 or +25 minutes, and end early after one confirmation.
+- Clock controls: pause/resume, extend by +5, +15 or +25 minutes, add any custom amount from 1 to 120 minutes, and end early after one confirmation.
 - Audible cues: a soft rising bell when a session ends and a distinct urgent beep pattern when borrowed time runs out. Both are bundled locally and can be turned off in settings.
 - Crash- and restart-safe: an interrupted session resumes after Firefox restarts without counting time spent closed, and eligible tabs are frozen again.
 - Local-only focus history: today's focus time, a 7-day chart, recent sessions, distractions iced and tabs thawed; kept for 90 days in this browser and clearable at any time.

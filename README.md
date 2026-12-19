@@ -17,7 +17,7 @@
   <img alt="Chrome 110+" src="https://img.shields.io/badge/Chrome-110%2B-4285F4?logo=googlechrome&amp;logoColor=white">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-0f2740">
   <img alt="Local-only: no network requests" src="https://img.shields.io/badge/local--only-no%20network-2f6fb0">
-  <img alt="Tests: 90 unit, 18 end-to-end" src="https://img.shields.io/badge/tests-90%20unit%20%C2%B7%2018%20e2e-2f6fb0">
+  <img alt="Tests: 90 unit, 19 end-to-end" src="https://img.shields.io/badge/tests-90%20unit%20%C2%B7%2019%20e2e-2f6fb0">
   <img alt="web-ext lint: 0 errors" src="https://img.shields.io/badge/web--ext%20lint-0%20errors-2f6fb0">
 </p>
 
@@ -51,7 +51,7 @@ TabFreezer is a local-only browser extension for Chrome and Firefox (Manifest V3
 - **Freeze everything else** — every other tab in every window is replaced by the shield page. Pinned tabs, allowlisted sites and the focus tab itself stay open. New tabs freeze as soon as they try to load a page.
 - **Borrow one tab at a time** — hold the shield's thaw button for 2 seconds to borrow that tab for 5 minutes. Borrowing pauses the focus clock and shows a live countdown on the toolbar badge, in the popup and on every frozen tab, with a system notification when the borrow starts and one minute before it ends. Press **Freeze now** in the popup to re-freeze early. Borrowing a second tab re-freezes the first. When the borrow ends, the tab freezes again, a chime plays, and the focus clock resumes from where it paused — the borrowed time is not charged to the session and does not count as focused time in history.
 - **Audible end cues** — a soft rising bell plays when the focus session ends, and an urgent electronic beep pattern plays when borrowed time runs out. The two are deliberately very different. Sounds are generated locally, bundled with the extension, and can be switched off in settings independently of system notifications.
-- **Control the clock** — rename the focus topic mid-session with **Edit** in the popup (the clock, frozen tabs and shield pages update without resetting), pause and resume (pausing stops the timer but keeps tabs frozen) and extend by +5, +15 or +25 minutes. If you had paused by hand before borrowing, the clock stays paused after the borrow ends.
+- **Control the clock** — rename the focus topic mid-session with **Edit** in the popup (the clock, frozen tabs and shield pages update without resetting), pause and resume (pausing stops the timer but keeps tabs frozen), extend by +5, +15 or +25 minutes, or type any custom amount from 1 to 120 minutes. If you had paused by hand before borrowing, the clock stays paused after the borrow ends.
 - **End on your terms** — the session ends when the timer reaches zero, when you close the focus tab, or when you end it early after one confirmation. Everything thaws.
 - **Crash- and restart-safe** — if the browser closes or crashes mid-session, the session resumes from its last stored heartbeat when the browser comes back. Time spent closed does not count, and eligible tabs are frozen again.
 - **Focus history** — today's focus time, a 7-day chart, recent sessions, distractions iced (shield page views) and tabs thawed. Kept for 90 days in this browser; you can clear it at any time.
@@ -72,7 +72,7 @@ All times, labels and defaults are tuned in [`src/lib/constants.ts`](src/lib/con
     </td>
     <td width="50%" valign="top">
       <a href="store/firefox/screenshots/02-active-session-dark.png"><img src="store/firefox/screenshots/02-active-session-dark.png" alt="TabFreezer running session: 25-minute clock, pause, extend and edit topic" width="100%"></a>
-      <br><sub><b>A calm clock</b> — pause, extend or rename the topic without resetting.</sub>
+      <br><sub><b>A calm clock</b> — pause, extend by any amount, or rename the topic without resetting.</sub>
     </td>
   </tr>
   <tr>
@@ -230,13 +230,13 @@ privacy.md                 Privacy policy to host and link from the AMO listing
 ```sh
 npm run compile     # TypeScript, no emit
 npm test            # Vitest unit tests (urls, engine, stats, sounds, settings)
-npm run test:e2e    # builds Chrome MV3, then runs Playwright (18 scenarios)
+npm run test:e2e    # builds Chrome MV3, then runs Playwright (19 scenarios)
 ```
 
 The end-to-end suite loads the unpacked Chrome build into a persistent Chromium context with a local fixture HTTP server and covers:
 
 - **smoke** — onboarding on first install, default settings (including sounds on), popup rendering, light/dark theme tokens following the system colour scheme.
-- **session** — freeze scope (focus, pinned, allowlisted, new tabs), timer completion and thaw, hold-to-thaw borrow auto-pausing the focus clock, single-borrow rule, amber `M:SS` badge countdown and tooltip, borrow-start and one-minute-warning notifications, popup and frozen-shield borrow countdowns, `Freeze now`, borrow expiry auto-resume, closing the borrowed tab, a manual pause staying paused after borrowing, a borrowed session left running by an older build being normalized to a paused clock, focus-tab close, live allowlist reconciliation, popup pause/extend/resume/end-with-confirmation, shield actions and stale-shield screen.
+- **session** — freeze scope (focus, pinned, allowlisted, new tabs), timer completion and thaw, hold-to-thaw borrow auto-pausing the focus clock, single-borrow rule, amber `M:SS` badge countdown and tooltip, borrow-start and one-minute-warning notifications, popup and frozen-shield borrow countdowns, `Freeze now`, borrow expiry auto-resume, closing the borrowed tab, a manual pause staying paused after borrowing, a borrowed session left running by an older build being normalized to a paused clock, focus-tab close, live allowlist reconciliation, popup pause/extend/custom extend/resume/end-with-confirmation, shield actions and stale-shield screen.
 - **sounds** — session-end chime dispatches to Chrome's offscreen audio page (and is silenced when sounds are off), the offscreen page confirms playback of the bundled WAV, and borrow expiry plays the end-of-borrow chime.
 - **recovery** — browser restart mid-session: remaining time resumes without counting time closed, history is not finalized, and eligible tabs are re-frozen.
 - **appearance** — the System / Light / Dark control in settings (mouse and arrow keys): System follows the colour scheme, forcing Dark or Light overrides an opposite system scheme across open popup, options and a live shield page, the choice survives a reload, and a malformed stored value falls back to System.
@@ -258,12 +258,12 @@ TF_E2E_EXECUTABLE="/path/to/Chromium" npm run test:e2e
 
 ### Firefox smoke test
 
-Playwright's bundled Firefox cannot load WebExtensions, so Firefox has its own smoke harness in `tests/firefox-smoke/` (Selenium + geckodriver, plus `web-ext lint`). It loads the packaged MV3 build as a temporary add-on into headless Firefox using a persistent profile, so restart recovery is exercised for real. On Firefox 162.0.1 it passes 17/17 automated checks:
+Playwright's bundled Firefox cannot load WebExtensions, so Firefox has its own smoke harness in `tests/firefox-smoke/` (Selenium + geckodriver, plus `web-ext lint`). It loads the packaged MV3 build as a temporary add-on into headless Firefox using a persistent profile, so restart recovery is exercised for real. On Firefox 162.0.1 it passes 18/18 automated checks:
 
 - Onboarding on first install, popup defaults and contract (goal form, 25/50/90/Custom, default allowlist).
 - Starting a session freezes other tabs while sparing the focus tab, pinned tabs and allowlisted sites; a new tab freezes as it loads; shield page shows host, goal, countdown and hold control.
 - Hold-to-thaw: a short press does nothing; a 2-second hold borrows the tab for 5 minutes and auto-pauses the focus clock; the amber badge countdown and tooltip; borrowing a second tab re-freezes the first without moving the paused remaining time; borrow expiry re-freezes the borrowed tab and auto-resumes the clock; popup and shield borrow countdowns; **Freeze now** re-freezes and resumes the clock.
-- Pause stops the clock while tabs stay frozen; +5m works while paused; resume continues from the remaining time; End session asks for confirmation and thaws everything.
+- Pause stops the clock while tabs stay frozen; +5m and a custom 7-minute extension work while paused; resume continues from the remaining time; End session asks for confirmation and thaws everything.
 - Options: allowlist add (full URL normalized) / duplicate rejection / reset, notification and sound toggle persistence, history and 7-day chart, clear-history confirmation.
 - Timer completion: tabs thaw, history records the session as Completed, and a `tf-complete` system notification is created.
 - Restart recovery: session resumes with the remaining time (time closed excluded), nothing is written to history, the first normal page opened becomes the focus tab, and the next new tab freezes.

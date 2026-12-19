@@ -3,6 +3,8 @@
  * unit-testable with an explicit clock.
  */
 import {
+  EXTEND_MAX_MINUTES,
+  EXTEND_MIN_MINUTES,
   GOAL_MAX_LENGTH,
   MAX_SESSION_MS,
   MIN_SESSION_MS,
@@ -27,7 +29,11 @@ export function isValidDuration(durationMs: number): boolean {
 }
 
 export function isValidExtension(deltaMs: number): boolean {
-  return Number.isFinite(deltaMs) && deltaMs >= 60_000 && deltaMs <= 120 * 60_000;
+  return (
+    Number.isFinite(deltaMs) &&
+    deltaMs >= EXTEND_MIN_MINUTES * 60_000 &&
+    deltaMs <= EXTEND_MAX_MINUTES * 60_000
+  );
 }
 
 export function makeId(now: number): string {
