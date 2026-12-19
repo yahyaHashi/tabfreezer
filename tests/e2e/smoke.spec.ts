@@ -34,7 +34,7 @@ test('opens the quick tour on first install and renders the popup', async ({ con
   ]);
   expect(state.settings.notifications).toBe(true);
   expect(state.settings.sounds).toBe(true);
-  expect(state.version).toBe('0.1.0');
+  expect(state.version).toBe('0.1.1');
 
   // Appearance follows the operating system's colour scheme through CSS tokens.
   const readTheme = () =>

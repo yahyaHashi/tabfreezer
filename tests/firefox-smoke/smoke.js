@@ -488,9 +488,9 @@ const summary = { firefox: '', uuid: UUID, results };
       );
       assert(state.settings.notifications === true, 'notifications should default to on');
       assert(state.settings.sounds === true, 'sounds should default to on');
-      assert(state.version === '0.1.0', `unexpected version ${state.version}`);
+      assert(state.version === '0.1.1', `unexpected version ${state.version}`);
       await screenshot('firefox-popup-idle');
-      return 'goal form, 25/50/90/Custom, default allowlist, version 0.1.0';
+      return 'goal form, 25/50/90/Custom, default allowlist, version 0.1.1';
     });
 
     // Fixture pages: A, B, C (pinned), allowlisted 127.0.0.1.

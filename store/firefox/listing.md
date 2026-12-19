@@ -9,8 +9,8 @@ Built with `npm run package:firefox`:
 
 | File | Purpose |
 | --- | --- |
-| `.output/tabfreezer-0.1.0-firefox.zip` | **Add-on file** — upload on the "Upload Version" step. |
-| `.output/tabfreezer-0.1.0-sources.zip` | **Source code archive** — upload when AMO asks for sources because the build is minified (WXT/Vite). |
+| `.output/tabfreezer-0.1.1-firefox.zip` | **Add-on file** — upload on the "Upload Version" step. |
+| `.output/tabfreezer-0.1.1-sources.zip` | **Source code archive** — upload when AMO asks for sources because the build is minified (WXT/Vite). |
 
 The build is minified with standard Vite/WXT tooling; rebuild from the sources archive with:
 

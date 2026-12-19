@@ -1,9 +1,9 @@
-# Version notes — TabFreezer 0.1.0
+# Version notes — TabFreezer 0.1.1
 
-Paste this into AMO's **Version notes** field.
+Paste this into AMO's **Version notes** field for 0.1.1.
 
 ```
-First public release.
+First public release (0.1.1). Supersedes the 0.1.0 upload: this build adds custom session extensions and hides the extend controls while a tab is borrowed.
 
 - Timed focus sessions: name what you're focusing on, then pick 25, 50 or 90 minutes, or a custom length from 1 minute to 10 hours.
 - Freeze everything else: every other tab in every window is swapped for a calm "This tab is on ice." shield page. The focus tab, pinned tabs and allowlisted sites stay open; new tabs freeze as they load.
