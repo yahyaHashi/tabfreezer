@@ -1,10 +1,47 @@
 # TabFreezer
 
-**Freeze every tab except the one you're focusing on.**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <img src="docs/hero-light.png" alt="TabFreezer — focus on one tab, the rest wait" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Freeze every tab except the one you're focusing on.</strong><br>
+  A local-only focus timer for Firefox and Chrome. No accounts, no analytics, no network requests.
+</p>
+
+<p align="center">
+  <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&amp;logoColor=white">
+  <img alt="Chrome 110+" src="https://img.shields.io/badge/Chrome-110%2B-4285F4?logo=googlechrome&amp;logoColor=white">
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-0f2740">
+  <img alt="Local-only: no network requests" src="https://img.shields.io/badge/local--only-no%20network-2f6fb0">
+  <img alt="Tests: 90 unit, 18 end-to-end" src="https://img.shields.io/badge/tests-90%20unit%20%C2%B7%2018%20e2e-2f6fb0">
+  <img alt="web-ext lint: 0 errors" src="https://img.shields.io/badge/web--ext%20lint-0%20errors-2f6fb0">
+</p>
+
+<p align="center">
+  <a href="#see-it-in-action">See it in action</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#permissions-and-privacy">Privacy</a> ·
+  <a href="#testing">Testing</a> ·
+  <a href="#publish-to-firefox-add-ons-amo">Publish</a>
+</p>
 
 TabFreezer is a local-only browser extension for Chrome and Firefox (Manifest V3, one WXT codebase). Start a timed focus session and every other tab — across every window — is swapped for a calm "on ice" shield page. When the session ends, every shield reloads the page it was hiding.
 
-No accounts, no analytics, no network requests.
+---
+
+## See it in action
+
+<p align="center">
+  <img src="docs/demo.gif" alt="TabFreezer in action: starting a focus session, the running clock, the on-ice shield page, settings and the quick tour" width="820">
+</p>
+
+<p align="center"><sub>Start a session → watch the clock → every other tab on ice → settings and history → the quick tour.</sub></p>
 
 ---
 
@@ -22,6 +59,41 @@ No accounts, no analytics, no network requests.
 - **Light and dark, your way** — the popup, shield, settings and tour share a frost-and-ice look built on one token system (`src/ui/theme.css`). **Appearance** in settings can follow your operating system or stay Light or Dark everywhere, and every open page switches live. Text pairs meet WCAG AA contrast (4.5:1), control boundaries and focus rings meet 3:1, focus is always visible, and animations are disabled when your system asks for reduced motion.
 
 All times, labels and defaults are tuned in [`src/lib/constants.ts`](src/lib/constants.ts).
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="store/firefox/screenshots/01-popup-idle-light.png"><img src="store/firefox/screenshots/01-popup-idle-light.png" alt="TabFreezer popup: name your focus, pick 25, 50, 90 or a custom length" width="100%"></a>
+      <br><sub><b>Start a focus session</b> — name one thing, then pick a length.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="store/firefox/screenshots/02-active-session-dark.png"><img src="store/firefox/screenshots/02-active-session-dark.png" alt="TabFreezer running session: 25-minute clock, pause, extend and edit topic" width="100%"></a>
+      <br><sub><b>A calm clock</b> — pause, extend or rename the topic without resetting.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="store/firefox/screenshots/03-shield-on-ice-light.png"><img src="store/firefox/screenshots/03-shield-on-ice-light.png" alt="TabFreezer on-ice shield page with hold-to-thaw button" width="100%"></a>
+      <br><sub><b>Every other tab on ice</b> — hold for 2 seconds to borrow one for 5 minutes.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="store/firefox/screenshots/04-settings-light.png"><img src="store/firefox/screenshots/04-settings-light.png" alt="TabFreezer settings: allowlist and local focus history" width="100%"></a>
+      <br><sub><b>Settings &amp; history</b> — allowlist, notifications, sounds and a local 7-day chart.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="store/firefox/screenshots/05-onboarding-light.png"><img src="store/firefox/screenshots/05-onboarding-light.png" alt="TabFreezer first-run quick tour" width="78%"></a>
+      <br><sub><b>The quick tour</b> — opens once on first install and can be replayed any time.</sub>
+    </td>
+  </tr>
+</table>
+
+Every image is a real 1280×800 capture of the built extension. The same set, with captions, is in [`store/firefox/screenshots/`](store/firefox/screenshots/) for the AMO listing.
 
 ---
 
@@ -99,7 +171,8 @@ TabFreezer requests **no host permissions** and injects **no content scripts**. 
 - Allowlist edits apply live during a session: newly allowlisted frozen tabs thaw immediately; removed sites freeze on the next pass. Pinning a frozen tab restores it; unpinning it freezes it again.
 - The focus tab closing ends the session. After a browser restart, TabFreezer waits briefly for Firefox/Chrome to finish restoring tabs, then picks the active normal (non-pinned, non-allowlisted) web page in the last-focused window — or the previously focused tab if its id came back — as the focus tab, and re-freezes other eligible tabs. If only pinned/allowlisted pages (or no web pages) come back, the session waits and adopts the first normal `http(s)` page you open or switch to as the focus tab; later tabs freeze.
 
-### Limits worth knowing
+<details>
+<summary><b>Limits worth knowing</b></summary>
 
 - **One borrowed tab at a time.** Borrowing a new tab re-freezes the previous one and restarts its five-minute deadline; the focus clock stays paused on the same remaining time. Closing a borrowed tab, letting the borrow expire, or pressing **Freeze now** in the popup ends the borrow: the tab is re-frozen (unless it became exempt) and an auto-paused focus clock resumes with its end deadline shifted later by the borrowed time. The clock cannot be resumed by hand while a tab is borrowed. After a browser restart any in-flight borrow is void and an auto-paused clock resumes from its stored remaining time.
 - **Manual pause stays manual.** Borrowing while the session is paused does not arm auto-resume; after the borrow ends the session stays paused until you resume it.
@@ -109,9 +182,12 @@ TabFreezer requests **no host permissions** and injects **no content scripts**. 
 - Notifications can be suppressed by the operating system; the session and history are unaffected.
 - History is capped at 500 sessions and pruned to 90 days.
 
+</details>
+
 ---
 
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
@@ -141,8 +217,11 @@ tests/
   e2e/                     Playwright tests against the built Chrome extension
   firefox-smoke/           Selenium + geckodriver smoke test against the built Firefox MV3 package
 store/firefox/             AMO submission kit: listing copy, reviewer notes, 1280x800 screenshots
+docs/                      README hero images and the animated demo
 privacy.md                 Privacy policy to host and link from the AMO listing
 ```
+
+</details>
 
 ---
 
@@ -203,7 +282,8 @@ npm --prefix tests/firefox-smoke run smoke
 
 Overrides: `FF_BIN` (Firefox binary; defaults to macOS `/Applications/Firefox.app`), `FF_XPI`, `FF_UUID`. Screenshots and `smoke-results.json` are written to `<tmp>/tabfreezer-firefox-smoke/`. The harness starts geckodriver with `--allow-system-access`, because WebDriver otherwise refuses to script `moz-extension://` pages, and opens extension pages with `browser.tabs.create()`.
 
-### Still manual in Firefox
+<details>
+<summary><b>Still manual in Firefox</b></summary>
 
 The smoke test opens `popup.html` as a tab rather than the toolbar popup, and a headless browser cannot show OS notifications. A quick human pass in a real profile should cover:
 
@@ -213,6 +293,8 @@ The smoke test opens `popup.html` as a tab rather than the toolbar popup, and a 
 4. **Private windows** — with "Run in Private Windows" enabled for the add-on, tabs there freeze and thaw like normal windows.
 5. **Real sites** — freeze/thaw on real HTTPS pages (e.g. `mail.google.com` stays open via the default allowlist; other sites reload when thawed) and across two real windows.
 6. **Shield links** — "Allowlist & history" opens the options page in a tab, and "Back to focus tab" switches to the focus tab.
+
+</details>
 
 ---
 
